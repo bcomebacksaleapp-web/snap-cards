@@ -111,5 +111,16 @@ window.Cloud = (function () {
     location.reload();
     return true;
   }
-  return { init, signIn, signInEmail, signOut, push: () => push().catch((e) => set('sick', errText(e))), changed, setConfig, status: st, onChange: (f) => subs.push(f), isIn: () => !!user, hasCfg: () => !!cfg, project: () => (cfg ? cfg.projectId : '') };
+  // เทียบคลังบน cloud กับเครื่องนี้ (อ่านเอกสารเดียว ไม่แก้อะไร)
+  async function compare() {
+    const s = await withTimeout(docRef().get({ source: 'server' }));
+    const loc = window.SnapState.get();
+    const d = s.exists ? s.data() : { owned: [], favs: [], updatedAt: 0 };
+    const diff = (a, b) => a.filter((x) => !b.includes(x));
+    st.last = Date.now(); LSset(K('cloudLast'), st.last);
+    return { exists: s.exists, cloudO: d.owned.length, cloudF: d.favs.length, localO: loc.o.length, localF: loc.f.length,
+      onlyLocal: diff(loc.o, d.owned).length + diff(loc.f, d.favs).length, onlyCloud: diff(d.owned, loc.o).length + diff(d.favs, loc.f).length,
+      at: d.updatedAt, device: d.device || '-' };
+  }
+  return { compare, init, signIn, signInEmail, signOut, push: () => push().catch((e) => set('sick', errText(e))), changed, setConfig, status: st, onChange: (f) => subs.push(f), isIn: () => !!user, hasCfg: () => !!cfg, project: () => (cfg ? cfg.projectId : '') };
 })();

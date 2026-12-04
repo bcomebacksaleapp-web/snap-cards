@@ -50,8 +50,9 @@
     <div id="syncMsg" style="font-size:12px;margin-bottom:6px"></div>
     <div id="cloudBox" style="border-top:1px solid #2a2d38;padding-top:6px;margin-bottom:6px">
       <div style="font-size:12px;margin-bottom:6px">☁ ซิงค์อัตโนมัติ (Firebase): <span id="cloudSt">-</span></div>
+      <div id="cloudInfo" style="font-size:11px;color:#8b90a0;margin-bottom:6px"></div>
       <div class="row" id="cloudIn"><button id="cloudGoogle">ล็อกอิน Google</button><input id="cloudEmail" type="email" placeholder="อีเมล" autocomplete="username" style="flex:1;min-width:120px"><input id="cloudPass" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" style="flex:1;min-width:100px"><button id="cloudEmailBtn">ล็อกอินอีเมล</button></div>
-      <div class="row" id="cloudOut" hidden><button id="cloudPush">ส่งขึ้น cloud ตอนนี้</button><button id="cloudSignOut">ออกจากระบบ</button></div>
+      <div class="row" id="cloudOut" hidden><button id="cloudPush">ส่งขึ้น cloud ตอนนี้</button><button id="cloudCmp">เทียบกับ cloud</button><button id="cloudSignOut">ออกจากระบบ</button></div>
       <div class="row" id="cloudCfgRow"><textarea id="cloudCfg" rows="2" placeholder="วาง firebaseConfig (ใช้ของ Check-in / Car Mile ได้) { apiKey: ..., projectId: ... }" style="flex:1;background:#1f222c;color:inherit;border:1px solid #333847;border-radius:6px;padding:6px;font-size:16px"></textarea><button id="cloudCfgSave">บันทึก config</button></div>
     </div>
   </div>
@@ -78,6 +79,7 @@
       $('cloudSt').textContent = (s.state === 'ok' ? '🟢 ' : s.state === 'sick' ? '🔴 ' : s.state === 'busy' ? '⏳ ' : '⚪ ') + s.msg + (s.email ? ' · ' + s.email : '');
       $('cloudCfgRow').hidden = Cloud.hasCfg() && !!s.email;
       $('cloudIn').hidden = !Cloud.hasCfg() || Cloud.isIn(); $('cloudOut').hidden = !Cloud.isIn();
+      if (Cloud.isIn() && !$('cloudInfo').textContent.includes('|')) $('cloudInfo').textContent = 'ติดต่อ cloud ล่าสุด: ' + (s.last ? new Date(s.last).toLocaleString('th-TH') : 'ยังไม่เคยสำเร็จ') + ' · โปรเจกต์ ' + Cloud.project();
       $('syncBtn').textContent = Cloud.isIn() ? (s.state === 'sick' ? '⇄ ซิงค์ 🔴' : '⇄ ซิงค์ ☁') : '⇄ ซิงค์';
     };
     Cloud.onChange(paint); paint(Cloud.status);
@@ -85,6 +87,16 @@
     $('cloudEmailBtn').onclick = () => Cloud.signInEmail($('cloudEmail').value.trim(), $('cloudPass').value);
     $('cloudSignOut').onclick = () => Cloud.signOut();
     $('cloudPush').onclick = () => Cloud.push();
+    const fmt = (t) => (t ? new Date(t).toLocaleString('th-TH') : 'ยังไม่เคยสำเร็จ');
+    $('cloudCmp').onclick = async () => {
+      $('cloudInfo').textContent = 'กำลังอ่านจาก cloud…';
+      try {
+        const r = await Cloud.compare();
+        $('cloudInfo').textContent = !r.exists ? 'cloud ยังไม่มีข้อมูล — กด "ส่งขึ้น cloud ตอนนี้"'
+          : `cloud: คลัง ${r.cloudO} · โปรด ${r.cloudF} (แก้ล่าสุด ${fmt(r.at)} จาก ${r.device}) | เครื่องนี้: คลัง ${r.localO} · โปรด ${r.localF} | ` +
+            (r.onlyLocal || r.onlyCloud ? `⚠ ต่างกัน: เฉพาะเครื่องนี้ ${r.onlyLocal} · เฉพาะ cloud ${r.onlyCloud}` : '✅ ตรงกันครบ');
+      } catch (e) { $('cloudInfo').textContent = '🔴 ' + ((e && e.code) ? `[${e.code}] ` : '') + ((e && e.message) || e); }
+    };
     $('cloudCfgSave').onclick = () => { if (!Cloud.setConfig($('cloudCfg').value)) $('cloudSt').textContent = '🔴 อ่าน config ไม่ได้ — วางทั้งก้อน { apiKey: ..., projectId: ... }'; };
     Cloud.init();
   })();
