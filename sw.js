@@ -1,13 +1,13 @@
 // Service worker: keeps the app's files on the device so it opens offline after the first visit.
 // BUMP `VERSION` every time any cached file changes, otherwise installed copies keep the old files.
-const VERSION = 'snapcards-v9';
+const VERSION = 'snapcards-v10';
 const FILES = [
   './', './index.html', './style.css', './app.js', './tiers-zone.json', './decks-meta.json',
   './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
@@ -22,7 +22,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request)
+    // same-origin: ข้าม HTTP cache (GitHub Pages แคช 10 นาที) ให้ได้ไฟล์ใหม่จริง
+    fetch(e.request, new URL(e.request.url).origin === location.origin ? { cache: 'no-cache' } : {})
       .then((res) => {
         if (res.ok && new URL(e.request.url).origin === location.origin) {
           const copy = res.clone();

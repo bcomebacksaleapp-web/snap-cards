@@ -57,6 +57,7 @@
     <button id="lang" title="สลับภาษา">ไทย</button>
     <button id="syncBtn" title="ซิงค์คลังข้ามเครื่อง">⇄ ซิงค์</button>
     <button id="reload">รีเฟรช</button>
+    <button id="appUpd" title="โหลดแอปเวอร์ชันล่าสุด">⟳ อัปเดตแอป <span id="appVer"></span></button>
     <span id="status" style="align-self:center"></span>
   </div>
 </header>
@@ -65,8 +66,26 @@
 <script src="app.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    // iPhone หน้าโฮม: แอปค้างในหน่วยความจำ ไม่โหลดใหม่เอง → เช็กอัปเดตทุกครั้งที่กลับมาเปิดแอป
+    const hadCtrl = !!navigator.serviceWorker.controller;
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtrl && !reloaded) { reloaded = true; location.reload(); } });
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(() => {}));
   }
+  caches.keys().then((k) => { const v = k.find((x) => x.startsWith('snapcards-')); if (v) document.getElementById('appVer').textContent = '(' + v.replace('snapcards-', '') + ')'; }).catch(() => {});
+  // ปุ่มบังคับอัปเดต: ล้างไฟล์แอปที่แคชไว้ (ไม่แตะคลัง/รายการโปรด ที่อยู่ใน localStorage) แล้วโหลดใหม่
+  document.getElementById('appUpd').onclick = async () => {
+    document.getElementById('status').textContent = 'กำลังอัปเดตแอป…';
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k.startsWith('snapcards-')).map((k) => caches.delete(k)));
+    } catch (e) {}
+    location.replace(location.pathname + '?v=' + Date.now());
+  };
 </script>
 </body>
 </html>
