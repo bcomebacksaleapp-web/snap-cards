@@ -223,15 +223,15 @@ const io = new IntersectionObserver((es) => es.forEach((e) => {
 // ---------- แนะนำเด็ค/การ์ดที่ควรเสริม (จากเด็คเมต้า Untapped) ----------
 let decks = null;
 let deckMeta = null;
-// เด็คเมต้าจาก Marvel Snap Zone (ชุดคงที่ในไฟล์ decks-zone.json เพราะ Cloudflare บล็อกการดึงสด)
+// เด็คเมต้า: ชุดคงที่ในไฟล์ decks-meta.json (อัปเดตด้วยมือจากหน้าเว็บ)
 async function loadDecks() {
   if (decks) return decks;
   try {
-    const j = await (await fetch(ext.url('decks-zone.json'))).json();
+    const j = await (await fetch(ext.url('decks-meta.json'))).json();
     const byName = new Map();
     cards.forEach((c) => { const k = norm(c.name); if (!byName.has(k)) byName.set(k, c.defId); });
-    deckMeta = { fetched: j.fetched, source: j.source };
-    decks = j.decks.map((d) => ({ name: d.name, games: d.games, wr: d.wr, meta: d.meta, ids: d.cards.map((n) => byName.get(norm(n)) || 'name:' + n) }));
+    deckMeta = { fetched: j.fetched, source: j.source, label: j.label || 'Marvel Snap Zone' };
+    decks = j.decks.map((d) => ({ name: d.name, games: d.games, wr: d.wr, meta: d.meta, ids: d.ids || d.cards.map((n) => byName.get(norm(n)) || 'name:' + n) }));
   } catch (e) { decks = null; }
   return decks;
 }
@@ -336,7 +336,7 @@ async function renderRec() {
     frag.append(d);
   });
   const n = document.createElement('div'); n.className = 'recnote';
-  n.textContent = 'ประเมินจากเด็คเมต้า 30 เด็คของ Marvel Snap Zone (ชุดคงที่ ดึงเมื่อ ' + (deckMeta ? deckMeta.fetched : '-') + ', ตั้งแต่แพตช์ล่าสุด, 100+ เกม): คะแนนการ์ด = ความแกร่งเด็ค (WR × จำนวนเกม) หารด้วยจำนวนใบที่เด็คนั้นยังขาด + โบนัสเทียร์ ไม่ใช่ผลการจำลองการเล่นจริง';
+  n.textContent = 'ประเมินจากเด็คเมต้า ' + (decks ? decks.length : 0) + ' เด็ค (' + (deckMeta ? deckMeta.label + ', ดึงเมื่อ ' + deckMeta.fetched : '-') + '): คะแนนการ์ด = ความแกร่งเด็ค (WR × จำนวนเกม) หารด้วยจำนวนใบที่เด็คนั้นยังขาด + โบนัสเทียร์ ไม่ใช่ผลการจำลองการเล่นจริง';
   frag.append(n);
   box.replaceChildren(frag);
 }

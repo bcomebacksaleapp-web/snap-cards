@@ -1,0 +1,577 @@
+{
+ "source": "https://snap.untapped.gg/en/meta/decks (Last 7 days, Pool 3+, all ranks, min 200 games, sorted by game count)",
+ "label": "Untapped 7 วันล่าสุด",
+ "fetched": "2026-12-04",
+ "decks": [
+  {
+   "name": "Doctor Doom Doomsday",
+   "wr": 62.8,
+   "games": 1800,
+   "ids": [
+    "Surge",
+    "CaptainBritain",
+    "Magik",
+    "GambitAndShangChi",
+    "PsylockeFracturedFrontier",
+    "Jubilee",
+    "Klaw",
+    "IronLad",
+    "IronMan",
+    "WhiteTiger",
+    "Gorr",
+    "DrDoomDoomsday"
+   ]
+  },
+  {
+   "name": "Doom",
+   "wr": 69.6,
+   "games": 1300,
+   "ids": [
+    "Zabu",
+    "CaptainBritain",
+    "CalibanHorseman",
+    "MrFantasticFirstSteps",
+    "ArthurPendragon",
+    "EnSabahNur",
+    "Doom2099",
+    "IronLad",
+    "DrDoom",
+    "AntiPolarMagneto",
+    "DrDoomDoomsday",
+    "SirPercyBlackKnight"
+   ]
+  },
+  {
+   "name": "Doom #2",
+   "wr": 60.3,
+   "games": 1100,
+   "ids": [
+    "Moondragon",
+    "CaptainBritain",
+    "GambitAndShangChi",
+    "InvisibleWomanAndNamor",
+    "PsylockeFracturedFrontier",
+    "ArthurPendragon",
+    "CaptainMarvel",
+    "Doom2099",
+    "IronLad",
+    "DrDoom",
+    "AntiPolarMagneto",
+    "DrDoomDoomsday"
+   ]
+  },
+  {
+   "name": "Doctor Doom Doomsday #2",
+   "wr": 62.3,
+   "games": 1100,
+   "ids": [
+    "KnightsVow",
+    "Electro",
+    "Kraglin",
+    "LunaSnow",
+    "Jubilee",
+    "IronMan",
+    "BlackPanther",
+    "DragonLord",
+    "ArnimZola",
+    "Gorr",
+    "DrDoom",
+    "DrDoomDoomsday"
+   ]
+  },
+  {
+   "name": "Deacon",
+   "wr": 69.4,
+   "games": 820,
+   "ids": [
+    "SilverSable",
+    "Korg",
+    "VampireKillmonger",
+    "ZombieBlade",
+    "CassandraNova",
+    "Terrax",
+    "VampireAmericaChavez",
+    "Rockslide",
+    "VampireDeaconFrost",
+    "Darkhawk",
+    "DrDoomDoomsday",
+    "VampireEnchantress"
+   ]
+  },
+  {
+   "name": "Doctor Doom Doomsday #3",
+   "wr": 68.4,
+   "games": 770,
+   "ids": [
+    "Iceman",
+    "Korg",
+    "MariaHill",
+    "BlackCat",
+    "IronPatriot",
+    "ScarletWitch",
+    "Lizard",
+    "Speed",
+    "Terrax",
+    "Rockslide",
+    "Darkhawk",
+    "DrDoomDoomsday"
+   ]
+  },
+  {
+   "name": "Magneto",
+   "wr": 74.6,
+   "games": 710,
+   "ids": [
+    "CaptainBritain",
+    "CalibanHorseman",
+    "Jubilee",
+    "ArthurPendragon",
+    "EnSabahNur",
+    "CaptainMarvel",
+    "IronLad",
+    "DragonLord",
+    "Gorr",
+    "AntiPolarMagneto",
+    "SirPercyBlackKnight",
+    "FinFangFoom"
+   ]
+  },
+  {
+   "name": "High Evo",
+   "wr": 70.9,
+   "games": 690,
+   "ids": [
+    "Sunspot",
+    "MistyKnight",
+    "Armor",
+    "Scorpion",
+    "Shocker",
+    "Cyclops",
+    "ShangChi",
+    "HighEvolutionary",
+    "TheThing",
+    "Enchantress",
+    "Abomination",
+    "Hulk"
+   ]
+  },
+  {
+   "name": "Tribunal",
+   "wr": 64.7,
+   "games": 660,
+   "ids": [
+    "HowardTheDuck",
+    "RavonnaRenslayer",
+    "Mystique",
+    "Magik",
+    "Wave",
+    "Jubilee",
+    "SuperSkrull",
+    "IronLad",
+    "IronMan",
+    "Sera",
+    "Onslaught",
+    "LivingTribunal"
+   ]
+  },
+  {
+   "name": "Galacti",
+   "wr": 69.7,
+   "games": 570,
+   "ids": [
+    "DeafeningChord",
+    "MajesticWingbeat",
+    "Echo",
+    "SpiderManBrandNewDay",
+    "AdamWarlock",
+    "Surge",
+    "Magik",
+    "SuperiorSpiderMan",
+    "MrFantasticFirstSteps",
+    "Wong",
+    "Shuri",
+    "ZombieGalacti"
+   ]
+  },
+  {
+   "name": "Arthur",
+   "wr": 70,
+   "games": 510,
+   "ids": [
+    "Zabu",
+    "Surge",
+    "CaptainBritain",
+    "Mordred",
+    "Jubilee",
+    "ArthurPendragon",
+    "WolverineHorseman",
+    "EnSabahNur",
+    "CaptainMarvel",
+    "Lancelot",
+    "IronLad",
+    "AntiPolarMagneto"
+   ]
+  },
+  {
+   "name": "Fantomex",
+   "wr": 68.6,
+   "games": 450,
+   "ids": [
+    "Hood",
+    "Blade",
+    "WildChild",
+    "BuckyBarnes",
+    "Carnage",
+    "Marrow",
+    "MobiusMMobius",
+    "Gambit",
+    "Killmonger",
+    "ShadowKing",
+    "ZombieCaptainMarvel",
+    "Fantomex"
+   ]
+  },
+  {
+   "name": "Zombie",
+   "wr": 70,
+   "games": 450,
+   "ids": [
+    "MajesticWingbeat",
+    "TheHunger",
+    "NicholasScratch",
+    "VampireKillmonger",
+    "JoaquinTorres",
+    "ZombieMisterFantastic",
+    "ZombieBlade",
+    "Venus",
+    "ScarletWitchQueenOfChaos",
+    "ZombieScarletWitch",
+    "ZombieGiantMan",
+    "Sasquatch"
+   ]
+  },
+  {
+   "name": "Patriot",
+   "wr": 72.4,
+   "games": 420,
+   "ids": [
+    "AntMan",
+    "SquirrelGirl",
+    "MistyKnight",
+    "Dazzler",
+    "Armor",
+    "Mystique",
+    "Patriot",
+    "Cosmo",
+    "KaZar",
+    "BlueMarvel",
+    "Ultron",
+    "Onslaught"
+   ]
+  },
+  {
+   "name": "Galacti #2",
+   "wr": 67.5,
+   "games": 420,
+   "ids": [
+    "DeafeningChord",
+    "MajesticWingbeat",
+    "AmericaChavez",
+    "Echo",
+    "AdamWarlock",
+    "Surge",
+    "Magik",
+    "SuperiorSpiderMan",
+    "MrFantasticFirstSteps",
+    "Wong",
+    "Shuri",
+    "ZombieGalacti"
+   ]
+  },
+  {
+   "name": "Doom #3",
+   "wr": 57.8,
+   "games": 410,
+   "ids": [
+    "Surge",
+    "CaptainBritain",
+    "GambitAndShangChi",
+    "InvisibleWomanAndNamor",
+    "PsylockeFracturedFrontier",
+    "Jubilee",
+    "ArthurPendragon",
+    "Doom2099",
+    "DragonLord",
+    "DrDoom",
+    "AntiPolarMagneto",
+    "DrDoomDoomsday"
+   ]
+  },
+  {
+   "name": "Magneto #2",
+   "wr": 72.8,
+   "games": 380,
+   "ids": [
+    "Mordred",
+    "Jubilee",
+    "Dracula",
+    "EnSabahNur",
+    "IronLad",
+    "DragonLord",
+    "AntiPolarMagneto",
+    "SirPercyBlackKnight",
+    "Giganto",
+    "Infinaut",
+    "FinFangFoom",
+    "MonstroOctopus"
+   ]
+  },
+  {
+   "name": "Doctor Doom Doomsday #4",
+   "wr": 60.1,
+   "games": 360,
+   "ids": [
+    "Surge",
+    "Magik",
+    "GambitAndShangChi",
+    "PsylockeFracturedFrontier",
+    "Jubilee",
+    "Klaw",
+    "IronLad",
+    "IronMan",
+    "WhiteTiger",
+    "Gorr",
+    "DrDoomDoomsday",
+    "Odin"
+   ]
+  },
+  {
+   "name": "Venus",
+   "wr": 73.9,
+   "games": 330,
+   "ids": [
+    "SpiderHam",
+    "AmericaChavez",
+    "NicoMinoru",
+    "SpiderManBrandNewDay",
+    "Nightcrawler",
+    "AdamWarlock",
+    "MarvelBoy",
+    "Venus",
+    "JaneFosterFracturedFrontier",
+    "ElsaBloodstone",
+    "Stardust",
+    "ThanosFracturedFrontier"
+   ]
+  },
+  {
+   "name": "Destroy",
+   "wr": 64.1,
+   "games": 300,
+   "ids": [
+    "Deadpool",
+    "X23",
+    "NicoMinoru",
+    "Carnage",
+    "Hulkbuster",
+    "Wolverine",
+    "Killmonger",
+    "Venom",
+    "Deathlok",
+    "ArnimZola",
+    "Knull",
+    "Death"
+   ]
+  },
+  {
+   "name": "Doctor Doom Doomsday #5",
+   "wr": 66.6,
+   "games": 300,
+   "ids": [
+    "Iceman",
+    "Korg",
+    "HydraBob",
+    "BaronMordo",
+    "CaptainBritain",
+    "MasterMold",
+    "Terrax",
+    "Rockslide",
+    "IronLad",
+    "Darkhawk",
+    "Ronan",
+    "DrDoomDoomsday"
+   ]
+  },
+  {
+   "name": "Gambit & Shang-Chi Doomsday",
+   "wr": 64.8,
+   "games": 300,
+   "ids": [
+    "SpiderManBrandNewDay",
+    "KingEitri",
+    "MariaHill",
+    "AdamWarlock",
+    "ScarletWitch",
+    "ShadowlandsDaredevil",
+    "GambitAndShangChi",
+    "Phastos",
+    "Thor",
+    "BetaRayBill",
+    "ThanosFracturedFrontier",
+    "JaneFoster"
+   ]
+  },
+  {
+   "name": "High Evo #2",
+   "wr": 70.8,
+   "games": 290,
+   "ids": [
+    "Sunspot",
+    "Nebula",
+    "MistyKnight",
+    "Scorpion",
+    "Shocker",
+    "Cyclops",
+    "ShangChi",
+    "HighEvolutionary",
+    "TheThing",
+    "Enchantress",
+    "Abomination",
+    "Hulk"
+   ]
+  },
+  {
+   "name": "Galactus",
+   "wr": 65.9,
+   "games": 290,
+   "ids": [
+    "Selene",
+    "Daredevil",
+    "Wolverine",
+    "GreenGoblin",
+    "Electro",
+    "Wave",
+    "NegasonicTeenageWarhead",
+    "Hobgoblin",
+    "Knull",
+    "Galactus",
+    "Destroyer",
+    "Death"
+   ]
+  },
+  {
+   "name": "Gambit & Shang-Chi Doomsday #2",
+   "wr": 62.4,
+   "games": 270,
+   "ids": [
+    "AntMan",
+    "NicoMinoru",
+    "KingEitri",
+    "HydraBob",
+    "ShadowlandsDaredevil",
+    "GambitAndShangChi",
+    "HitMonkey",
+    "Phastos",
+    "JubileeSilverSurfer",
+    "ThanosFracturedFrontier",
+    "SuperiorIronMan",
+    "JaneFoster"
+   ]
+  },
+  {
+   "name": "Doctor Doom Doomsday #6",
+   "wr": 57.4,
+   "games": 270,
+   "ids": [
+    "Surge",
+    "RavonnaRenslayer",
+    "CaptainBritain",
+    "GambitAndShangChi",
+    "Phastos",
+    "PsylockeFracturedFrontier",
+    "Jubilee",
+    "IronLad",
+    "IronMan",
+    "WhiteTiger",
+    "Gorr",
+    "DrDoomDoomsday"
+   ]
+  },
+  {
+   "name": "Thor",
+   "wr": 66.5,
+   "games": 260,
+   "ids": [
+    "Wasp",
+    "Iceman",
+    "KingEitri",
+    "Surge",
+    "Lockjaw",
+    "Phastos",
+    "Thor",
+    "BetaRayBill",
+    "ThanosFracturedFrontier",
+    "JaneFoster",
+    "Gorr",
+    "Odin"
+   ]
+  },
+  {
+   "name": "Arthur #2",
+   "wr": 68.7,
+   "games": 260,
+   "ids": [
+    "Zabu",
+    "Surge",
+    "CaptainBritain",
+    "Mordred",
+    "Jubilee",
+    "JubileeSilverSurfer",
+    "ArthurPendragon",
+    "WolverineHorseman",
+    "EnSabahNur",
+    "Lancelot",
+    "IronLad",
+    "AntiPolarMagneto"
+   ]
+  },
+  {
+   "name": "Doctor Doom Doomsday #7",
+   "wr": 59.4,
+   "games": 260,
+   "ids": [
+    "PsylockeFracturedFrontier",
+    "Electro",
+    "LunaSnow",
+    "Jubilee",
+    "CaptainMarvel",
+    "Hobgoblin",
+    "IronMan",
+    "BlackPanther",
+    "Gorr",
+    "DrDoom",
+    "AntiPolarMagneto",
+    "DrDoomDoomsday"
+   ]
+  },
+  {
+   "name": "Galactus #2",
+   "wr": 64.2,
+   "games": 260,
+   "ids": [
+    "FastballSpecial",
+    "KidOmega",
+    "Carnage",
+    "Magik",
+    "Venom",
+    "AdamantiumInfusion",
+    "Shuri",
+    "SymbioteSpiderMan",
+    "BlackPanther",
+    "Nimrod",
+    "ArnimZola",
+    "Galactus"
+   ]
+  }
+ ]
+}
