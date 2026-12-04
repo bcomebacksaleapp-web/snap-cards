@@ -48,6 +48,12 @@
     <textarea id="syncCode" rows="3" placeholder="รหัสซิงค์ — วางรหัสจากอีกเครื่องที่นี่" style="width:100%;box-sizing:border-box;background:#1f222c;color:inherit;border:1px solid #333847;border-radius:6px;padding:6px;font-size:16px"></textarea>
     <div class="row" style="margin-top:6px"><button id="syncCopy">คัดลอกรหัส</button><button id="syncLink">คัดลอกลิงก์</button><button id="syncMerge">นำเข้า (รวม)</button><button id="syncReplace">นำเข้า (แทนที่)</button><button id="syncReplaceOk" hidden>ยืนยันแทนที่</button></div>
     <div id="syncMsg" style="font-size:12px;margin-bottom:6px"></div>
+    <div id="cloudBox" style="border-top:1px solid #2a2d38;padding-top:6px;margin-bottom:6px">
+      <div style="font-size:12px;margin-bottom:6px">☁ ซิงค์อัตโนมัติ (Firebase): <span id="cloudSt">-</span></div>
+      <div class="row" id="cloudIn"><button id="cloudGoogle">ล็อกอิน Google</button><input id="cloudEmail" type="email" placeholder="อีเมล" autocomplete="username" style="flex:1;min-width:120px"><input id="cloudPass" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" style="flex:1;min-width:100px"><button id="cloudEmailBtn">ล็อกอินอีเมล</button></div>
+      <div class="row" id="cloudOut" hidden><button id="cloudPush">ส่งขึ้น cloud ตอนนี้</button><button id="cloudSignOut">ออกจากระบบ</button></div>
+      <div class="row" id="cloudCfgRow"><textarea id="cloudCfg" rows="2" placeholder="วาง firebaseConfig (ใช้ของ Check-in / Car Mile ได้) { apiKey: ..., projectId: ... }" style="flex:1;background:#1f222c;color:inherit;border:1px solid #333847;border-radius:6px;padding:6px;font-size:16px"></textarea><button id="cloudCfgSave">บันทึก config</button></div>
+    </div>
   </div>
   <div id="deck"></div>
   <div class="row">
@@ -64,6 +70,25 @@
 <div id="list"></div>
 <div id="pager" hidden><button id="prev">‹ ก่อนหน้า</button><span id="pageInfo"></span><button id="next">ถัดไป ›</button></div>
 <script src="app.js"></script>
+<script src="cloud.js"></script>
+<script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const paint = (s) => {
+      $('cloudSt').textContent = (s.state === 'ok' ? '🟢 ' : s.state === 'sick' ? '🔴 ' : s.state === 'busy' ? '⏳ ' : '⚪ ') + s.msg + (s.email ? ' · ' + s.email : '');
+      $('cloudCfgRow').hidden = Cloud.hasCfg() && !!s.email;
+      $('cloudIn').hidden = !Cloud.hasCfg() || Cloud.isIn(); $('cloudOut').hidden = !Cloud.isIn();
+      $('syncBtn').textContent = Cloud.isIn() ? (s.state === 'sick' ? '⇄ ซิงค์ 🔴' : '⇄ ซิงค์ ☁') : '⇄ ซิงค์';
+    };
+    Cloud.onChange(paint); paint(Cloud.status);
+    $('cloudGoogle').onclick = () => Cloud.signIn();
+    $('cloudEmailBtn').onclick = () => Cloud.signInEmail($('cloudEmail').value.trim(), $('cloudPass').value);
+    $('cloudSignOut').onclick = () => Cloud.signOut();
+    $('cloudPush').onclick = () => Cloud.push();
+    $('cloudCfgSave').onclick = () => { if (!Cloud.setConfig($('cloudCfg').value)) $('cloudSt').textContent = '🔴 อ่าน config ไม่ได้ — วางทั้งก้อน { apiKey: ..., projectId: ... }'; };
+    Cloud.init();
+  })();
+</script>
 <script>
   if ('serviceWorker' in navigator) {
     // iPhone หน้าโฮม: แอปค้างในหน่วยความจำ ไม่โหลดใหม่เอง → เช็กอัปเดตทุกครั้งที่กลับมาเปิดแอป

@@ -121,9 +121,14 @@ let page = 0;
 const PER_PAGE = 9; // อัลบั้ม 3x3 ต่อหน้า
 const LIST_PER_PAGE = 50; // มุมมองรายการ 50 ใบต่อหน้า
 let dir = 0;
-const saveFavs = () => ext.storage.local.set({ favs: [...favs] });
+const saveFavs = () => { ext.storage.local.set({ favs: [...favs] }); window.Cloud && Cloud.changed(); };
 const updFavN = () => { $('favN').textContent = favs.size; };
-const saveOwned = () => ext.storage.local.set({ owned: [...owned] });
+const saveOwned = () => { ext.storage.local.set({ owned: [...owned] }); window.Cloud && Cloud.changed(); };
+// ให้ cloud.js อ่าน/เขียนคลังได้ (ก่อนรับจาก cloud เก็บ snapshot ไว้ กด ↶ ย้อน ได้)
+window.SnapState = {
+  get: () => ({ o: [...owned], f: [...favs] }),
+  apply(o, f) { snap(); owned = new Set(o); favs = new Set(f); ext.storage.local.set({ owned: o, favs: f }); updOwnedN(); updFavN(); render(); },
+};
 // ย้อนการแก้ไขคลัง (กันกดพลาด): เก็บ snapshot ก่อนแก้ ไว้ 20 ครั้งล่าสุด
 let undoStack = [];
 function snap() {
