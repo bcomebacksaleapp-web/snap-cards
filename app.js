@@ -166,13 +166,15 @@ function buildDeck() {
 // เทียร์: ชุดคงที่จาก Marvel Snap Zone (tiers-zone.json) จับคู่ชื่อกับการ์ดในเกม
 let tiers = {};
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
+// ชื่อใน Zone ที่ไม่ตรงกับชื่อในเกม → defId
+const ZONE_ALIAS = { daredevilshadowlands: 'ShadowlandsDaredevil', elderdragon: 'ElderDragonOfTheMoon', milesmorales: 'MilesMorales', joaquintorresfalcon: 'JoaquinTorres' };
 async function loadTiers() {
   try {
     const j = await (await fetch('tiers-zone.json')).json();
     const byName = new Map();
     cards.forEach((c) => { const k = norm(c.name); if (!byName.has(k)) byName.set(k, c.defId); });
     const out = {};
-    for (const [name, tier] of Object.entries(j.tiers)) { const id = byName.get(norm(name)); if (id) out[id] = { tier, src: 'zone' }; }
+    for (const [name, tier] of Object.entries(j.tiers)) { const id = byName.get(norm(name)) || ZONE_ALIAS[norm(name)]; if (id) out[id] = { tier, src: 'zone' }; }
     tiers = out;
   } catch (e) { /* ไม่มีเทียร์ ก็ใช้ส่วนอื่นต่อได้ */ }
 }
